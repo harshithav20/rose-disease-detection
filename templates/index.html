@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Rose Disease Detection</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background:#f4f4f4;
+            text-align:center;
+        }
+
+        .box{
+            background:white;
+            width:400px;
+            margin:auto;
+            margin-top:50px;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0px 0px 10px gray;
+        }
+
+        button{
+            background:green;
+            color:white;
+            padding:10px 20px;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        img{
+            width:250px;
+            margin-top:20px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>Rose Leaf Disease Detection</h1>
+
+<form
+    action="/predict"
+    method="POST"
+    enctype="multipart/form-data"
+>
+
+<input type="file" name="image" required>
+
+<br><br>
+
+<button type="submit">
+
+Scan Leaf
+
+</button>
+
+</form>
+
+{% if prediction %}
+
+<h2>Disease: {{ prediction }}</h2>
+
+<h3>Confidence: {{ confidence }}%</h3>
+
+<img src="{{ image_path }}">
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>
